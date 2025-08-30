@@ -1,0 +1,235 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pesticide Biodegradation Database (PBDB)</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f7fa;
+      color: #222;
+    }
+
+    header {
+      background: #00335d;
+      color: white;
+      padding: 3em 1em 5em;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      font-size: 2.8em;
+      margin: 0;
+      z-index: 1;
+      position: relative;
+    }
+
+    header p {
+      font-size: 1.1em;
+      margin-top: 0.5em;
+      z-index: 1;
+      position: relative;
+    }
+
+    /* Floating 2D chemical background animation */
+    .background-structures {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .background-structures img {
+      position: absolute;
+      width: 120px;
+      opacity: 0.06;
+      animation: floatScale 20s ease-in-out infinite alternate;
+    }
+
+    .background-structures img:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; }
+    .background-structures img:nth-child(2) { top: 30%; left: 40%; animation-delay: 4s; }
+    .background-structures img:nth-child(3) { top: 50%; left: 70%; animation-delay: 8s; }
+    .background-structures img:nth-child(4) { top: 20%; left: 80%; animation-delay: 2s; }
+    .background-structures img:nth-child(5) { top: 60%; left: 25%; animation-delay: 6s; }
+
+    @keyframes floatScale {
+      0% {
+        transform: scale(1) translateY(0px);
+      }
+      100% {
+        transform: scale(1.3) translateY(-10px);
+      }
+    }
+
+    /* Navigation bar */
+    .navbar {
+      background: #111;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+
+    .navbar a, .navbar .dropbtn {
+      color: white;
+      padding: 14px 18px;
+      text-decoration: none;
+      font-weight: bold;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .navbar a:hover, .dropdown:hover .dropbtn {
+      background-color: #00335d;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 220px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 3;
+    }
+
+    .dropdown-content a {
+      color: #00335d;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      font-weight: normal;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #eee;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 3em auto;
+      padding: 2em;
+      background: #e9f1f8;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.05);
+    }
+
+    main h2 {
+      color: #00335d;
+      margin-top: 0;
+    }
+
+    .last-update {
+      margin-top: 2em;
+      text-align: right;
+      font-size: 0.9em;
+      color: #666;
+    }
+
+    footer {
+      background: #00335d;
+      color: white;
+      text-align: center;
+      padding: 1.5em;
+      margin-top: 4em;
+    }
+
+ /* Floating Chemical Background Animation */
+  .background-structures {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("{% static 'pbapp/images/backimg.png' %}");
+    background-repeat: repeat;
+    background-size: 300px auto;
+    animation: floatBackground 30s linear infinite;
+    z-index: -2;
+    opacity: 0.05;
+  }
+
+  @keyframes floatBackground {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 1000px 1000px;
+    }
+  }
+
+  </style>
+</head>
+<body>
+
+<div class="background-structures"></div>
+
+
+<!-- Header -->
+<header>
+  <h1>PESTICIDE BIODEGRADATION DATABASE (PBDB)</h1>
+  <p>A curated resource for microbial pesticide degradation research</p>
+</header>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <a href="#">About</a>
+  <a href="#">Pesticides</a>
+  <a href="{% url 'microorganisms' %}">Microorganisms</a>
+  <a href="#">Enzymes</a>
+  <div class="dropdown">  
+   <span class="dropdown">Tool▾</spa>
+   <div class="dropdown-content">
+      <a href="#">Annotate Gene</a>
+      <a href="#">Annotate Genome</a>
+      <a href="#">Annotate Taxa Table</a>
+      <a href="#">Compare Genomes</a>
+      <a href="#">Pathway Analysis</a>
+      <a href="#">Phylogenetic Tree</a>
+    </div>
+  </div>
+  <a href="#">Statistics</a>
+  <a href="{% url 'submitwork' %}">Submit Your Data</a>
+  <a href="#">Contact</a>
+</nav>
+
+<!-- Main Section -->
+<main>
+  <h2>PBDB</h2>
+  <p>
+    The Pesticide Biodegradation Database (PBDB) is a scientific resource designed to
+    capture information on microbial degradation of pesticides, including data on
+    microorganisms, enzymes, and degradation pathways. It is intended to support
+    environmental researchers, policymakers in addressing pesticide pollution
+    using biological solutions.
+  </p>
+
+  <div class="last-update">
+    Last update: July 27, 2025
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 Pesticide Biodegradation Database (PBDB)
+</footer>
+
+</body>
+</html>
+

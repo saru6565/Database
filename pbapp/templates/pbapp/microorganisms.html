@@ -1,0 +1,35 @@
+
+<h1>Microorganisms</h1>
+<table border="1">
+    <tr>
+        <th>Pesticide</th>
+        <th>Microorganism</th>
+        <th>Phylum</th>
+        <th>Family</th>
+        <th>Strain</th>
+        <th>16s rRNA</th>
+        <th>Tax ID</th>
+        <th>Reference</th>
+        <th>Category</th>
+        <th>Publication Year</th>
+    </tr>
+
+    {% for micro in microorganisms %}
+    <tr>
+        <td>{{ micro.pesticide }}</td>
+        <td>{{ micro.microorganism }}</td>
+        <td>{{ micro.phylum }}</td>
+        <td>{{ micro.family }}</td>
+        <td>{{ micro.strain }}</td>
+        <td>{{ micro.rrna_16s }}</td>
+        <td>{{ micro.tax_id }}</td>
+        <td>{{ micro.reference }}</td>
+        <td>{{ micro.category }}</td>
+        <td>{{ micro.publication_year }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="10">No microorganisms found.</td>
+    </tr>
+    {% endfor %}
+</table>

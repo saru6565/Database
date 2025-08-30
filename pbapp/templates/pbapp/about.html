@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About - Pesticide Biodegradation Database (PBDB)</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f7fa;
+      margin: 0;
+      color: #222;
+    }
+
+    header {
+      background: #003366;
+      color: white;
+      padding: 1.5em 0;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.1em;
+      margin-top: 0.3em;
+    }
+
+    nav {
+      background: #0055aa;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav a, .dropdown .dropbtn {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    nav a:hover, .dropdown:hover .dropbtn {
+      background-color: #003366;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 220px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+
+    .dropdown-content a {
+      color: #003366;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      font-weight: normal;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #eee;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2em auto;
+      background: white;
+      padding: 2em;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #003366;
+      margin-top: 1.5em;
+    }
+
+    .highlight {
+      background: #ffff99;
+      padding: 0.2em 0.5em;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    ul {
+      padding-left: 1.5em;
+    }
+
+    footer {
+      background: #003366;
+      color: white;
+      text-align: center;
+      padding: 1.5em;
+      margin-top: 4em;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PBDB</h1>
+  <p>Your comprehensive database for pesticide biodegradation research</p>
+</header>
+
+<nav>
+  <a href="/home.html">Home</a>
+  <a href="/about.html/">About</a>
+  <a href="/pesticides.html/">Pesticides</a>
+  <a href="/microorganisms.html/">Microorganisms</a>
+  <a href="/enzyme/">Enzymes</a>
+  <a href="/submit_work.html/">Submit_your_data</a>
+  <a href="/pathways/">Pathways</a>
+  <div class="dropdown">
+    <button class="dropbtn">Tools ▾</button>
+    <div class="dropdown-content">
+      <a href="/tools/annotate-gene/">Annotate Gene</a>
+      <a href="/tools/annotate-genome/">Annotate Genome</a>
+      <a href="/tools/annotate-taxa-table/">Annotate Taxa Table</a>
+      <a href="/tools/compare-genomes/">Compare Genomes</a>
+      <a href="/tools/pathway-analysis/">Pathway Analysis</a>
+      <a href="/tools/phylogenetic-tree/">Phylogenetic Tree</a>
+      <a href="/tools/download-data/">Download Data</a>
+    </div>
+  </div>
+  <a href="/submit/">Submit Your Data</a>
+  <a href="/contact/">Contact</a>
+</nav>
+
+<main>
+  <h2>About PBDB</h2>
+  <p>The Pesticide Biodegradation Database (PBDB) is a curated online platform designed to centralize data related to the microbial degradation of pesticides. With growing concern about the environmental persistence and health hazards posed by pesticide residues, PBDB aims to facilitate access to peer-reviewed information that supports bioremediation research and applications.</p>
+
+  <h2>Mission</h2>
+  <p>Our mission is to advance knowledge and accessibility of microbial pesticide biodegradation by integrating data on microorganisms, enzymes, genes, degradation pathways, and analytical evidence under one unified framework.</p>
+
+  <h2>Data Sources</h2>
+  <p>PBDB is built upon extensive literature mining and bioinformatic integration of publicly available data. The database references peer-reviewed publications, and each record is manually validated. Key identifiers such as DOIs are associated with each entry.</p>
+  <ul>
+    <li>Key identifiers such as DOIs of each entry, e.g., <span class="highlight">[Insert DOI here]</span></li>
+    <li>Over <span class="highlight">[Insert number]</span> pesticide compounds</li>
+    <li>Over <span class="highlight">[Insert number]</span> degrading microorganisms</li>
+    <li>Geographical and environmental context of isolates</li>
+  </ul>
+
+  <h2>Citation</h2>
+  <p>If you use PBDB for your research, please cite us using the following format:</p>
+  <p class="highlight">[Insert full citation format here, including DOI]</p>
+
+  <h2>Acknowledgements</h2>
+  <p>PBDB is developed and maintained by <span class="highlight">[Insert Institution/Team Name]</span> with support from researchers across microbiology, environmental science, and data science domains. We thank all contributors who have helped populate the database.</p>
+</main>
+
+<footer>
+  &copy; 2025 PBDB | Empowering data-driven pesticide degradation research
+</footer>
+
+</body>
+</html>
+

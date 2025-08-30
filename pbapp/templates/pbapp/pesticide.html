@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pesticides - Pesticide Biodegradation Database (PBDB)</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f4f7fa;
+      color: #222;
+    }
+
+    header {
+      background: #003366;
+      color: white;
+      padding: 1.5em 0;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.1em;
+      margin-top: 0.3em;
+    }
+
+    nav {
+      background: #0055aa;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav a, .dropdown .dropbtn {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    nav a:hover, .dropdown:hover .dropbtn {
+      background-color: #003366;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 220px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+
+    .dropdown-content a {
+      color: #003366;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      font-weight: normal;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #eee;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .search-bar {
+      margin: 2em auto 1em auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-bar input[type="text"] {
+      width: 60%;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: 2px solid #ccc;
+      border-radius: 25px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .search-bar input[type="text"]:focus {
+      border-color: #0055aa;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 2em auto;
+      background: white;
+      padding: 2em;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #003366;
+      margin-bottom: 1em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1em;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.75em;
+      text-align: left;
+    }
+
+    th {
+      background: #e8f0fa;
+      color: #003366;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    footer {
+      background: #003366;
+      color: white;
+      text-align: center;
+      padding: 1.5em;
+      margin-top: 4em;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PBDB</h1>
+  <p>Your comprehensive database for pesticide biodegradation research</p>
+</header>
+
+<nav>
+  <a href="/">Home</a>
+  <a href="/about/">About</a>
+  <a href="/pesticides/">Pesticides</a>
+  <a href="/microorganisms/">Microorganisms</a>
+  <a href="/enzymes/">Enzymes</a>
+  <a href="/pathways/">Pathways</a>
+  <div class="dropdown">
+    <button class="dropbtn">Tools ▾</button>
+    <div class="dropdown-content">
+      <a href="/tools/annotate-gene/">Annotate Gene</a>
+      <a href="/tools/annotate-genome/">Annotate Genome</a>
+      <a href="/tools/annotate-taxa-table/">Annotate Taxa Table</a>
+      <a href="/tools/compare-genomes/">Compare Genomes</a>
+      <a href="/tools/pathway-analysis/">Pathway Analysis</a>
+      <a href="/tools/phylogenetic-tree/">Phylogenetic Tree</a>
+      <a href="/tools/download-data/">Download Data</a>
+    </div>
+  </div>
+  <a href="/submit/">Submit Your Data</a>
+  <a href="/contact/">Contact</a>
+</nav>
+
+<div class="search-bar">
+  <input type="text" placeholder="Search pesticides...">
+</div>
+
+<main>
+  <h2>Pesticide Degradation Entries</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Microorganism</th>
+        <th>Pesticide</th>
+        <th>Tax ID</th>
+        <th>Year</th>
+        <th>Evidence</th>
+        <th>Enzyme</th>
+        <th>Environment</th>
+        <th>Location</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Table data will be dynamically inserted by Django later -->
+    </tbody>
+  </table>
+</main>
+
+<footer>
+  &copy; 2025 PBDB | Empowering data-driven pesticide degradation research
+</footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
